@@ -1,0 +1,15 @@
+{
+  "name": "lernpakete",
+  "displayName": "studywith.plus",
+  "version": "1.0.0",
+  "description": "Aus deinen Folien und PDFs ein Lernpaket für studywith.plus bauen: die Quelle prüfen, den Lernkern festlegen, jedes Fragment auf der Lernfläche durchspielen und mit einem Login unter „Von mir erstellt“ hochladen.",
+  "author": { "name": "studywith.plus", "url": "https://studywith.plus" },
+  "homepage": "https://studywith.plus",
+  "repository": "https://github.com/JoHi36/studywith.plus-agent",
+  "license": "MIT",
+  "keywords": ["studywith.plus", "lernpaket", "lernen", "folien", "pdf", "studium"],
+  "documentationUrl": "https://github.com/JoHi36/studywith.plus-agent#readme",
+  "supportUrl": "https://studywith.plus",
+  "privacyPolicyUrl": "https://studywith.plus/datenschutz/erklaerung",
+  "termsOfServiceUrl": "https://studywith.plus/nutzungsbedingungen"
+}

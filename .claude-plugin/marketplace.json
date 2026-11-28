@@ -1,0 +1,15 @@
+{
+  "name": "studywith-plus",
+  "description": "Plugins von studywith.plus für deinen Agenten.",
+  "owner": {
+    "name": "studywith.plus",
+    "url": "https://studywith.plus"
+  },
+  "plugins": [
+    {
+      "name": "lernpakete",
+      "source": "./plugins/lernpakete",
+      "description": "Aus deinen Folien und PDFs Lernpakete für studywith.plus bauen, prüfen und hochladen."
+    }
+  ]
+}

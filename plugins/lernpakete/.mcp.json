@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "studywith-plus": { "type": "http", "url": "https://studywith.plus/app/mcp" }
+  }
+}
