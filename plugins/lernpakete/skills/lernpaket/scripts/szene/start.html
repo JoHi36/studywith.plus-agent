@@ -1,0 +1,10 @@
+<style>
+#raum{position:relative;width:100%;margin-inline:auto;max-width:calc(var(--room,110vw) * 1.28);min-width:min(100%,290px)}
+#format{width:100%;height:min(var(--room,110vw),110vw);max-height:none;min-height:180px;display:block;pointer-events:none}
+#modell{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#regler{max-width:440px;margin-inline:auto;width:100%}
+</style>
+<div class="stack"><div id="raum"><canvas id="modell" role="img"></canvas><svg id="format" aria-hidden="true" viewBox="0 0 340 350"></svg></div><div class="stack" id="regler"></div></div>
+<script>
+(()=>{
+'use strict';

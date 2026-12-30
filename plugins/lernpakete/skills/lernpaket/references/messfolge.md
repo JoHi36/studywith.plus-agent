@@ -1,0 +1,12 @@
+# Messpunkte mit ungleichen Abständen
+
+Nutze `scripts/szene/messfolge.js` für gemessene Profile, Spektren, Konzentrationsreihen und klinische Zeitverläufe. Ein Datenpunkt ist eine tatsächliche Beobachtung. Die Kurve darf durch Linien verbunden werden, eine aus der Verbindung errechnete Zahl darf nicht als Messwert erscheinen. Herkunft, Lizenz, Einheit, Versuchsbedingungen, Bezugsgröße und Rundung belegen. Eingebettete Tabellen auf notwendige numerische Daten begrenzen. Keine personenbezogenen Daten einbetten.
+
+`messfolge([[x, y, ...], ...])` prüft und kopiert 2 bis 4096 Zeilen mit zwei bis acht endlichen Werten, gleicher Breite und streng steigender erster Spalte. Die übrigen Spalten dürfen negative Werte und Wiederholungen enthalten. Bei einer Lücke die Achse kenntlich unterbrechen. Unbekannte Werte weder durch null noch durch erfundene Zwischenwerte ersetzen. Messung und Rechnung getrennt kennzeichnen.
+
+## Bedienung im bestehenden Spieler
+
+1. Binde den Code lokal ein. `const s=messfolge(daten), f=s.fenster(3,14)` wählt Messpunkte 3 bis 14 einschließlich. Die Nummerierung beginnt bei 1. `s.wert(i)` liefert eine Kopie. Ohne Argumente umfasst das Fenster die ganze Messreihe.
+2. Nutze das native ganzzahlige Eingabefeld für die Probennummer. Zeige den physikalischen Messort mit Einheit direkt am Diagramm. Die Achse verläuft von `f.x0` bis `f.x1`. Markiere den Punkt bei `links+breite*f.ort(i)`. Beim Berühren der Kurve wählt `f.naechste((x-links)/breite)` den nächsten Messort. Eine exakt mittige, gleich weit entfernte Position bevorzugt die kleinere Nummer.
+3. Wo benachbarte Punkte auf dem Telefon zusammenfallen, ergänze im selben Canvas einen vergrößerten Ausschnitt oder erlaube das Streichen über den abgelesenen Wert. `f.schieben(start, x-x0, schritt)` verschiebt ab dem ursprünglichen Griff um ganze Probennummern. Nutze eine mit der Zeichenskala umgerechnete Strecke von etwa 16 CSS-Pixeln je Schritt. Zeige die Möglichkeit in der Aufgabe oder der Erläuterung. Es gibt keinen zusätzlichen Regler. Beide Gesten und die native Tastatur bedienen denselben Zustand.
+4. Eine gute Folge führt vom Erkennen eines Maximums über die erste Grenzunterschreitung zu einer Erklärung des Unterschieds zwischen zwei Messreihen. Bezeichne den betreffenden Ast und die Richtung. Unterscheide Prozent von Prozentpunkten. Prüfe, ob angezeigte Zahlen eindeutig entscheiden. Bei einem Plateau alle fachlich richtigen Punkte akzeptieren oder eine eindeutige Randbedingung ergänzen.

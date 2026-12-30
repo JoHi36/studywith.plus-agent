@@ -1,0 +1,5 @@
+interface:
+  display_name: "Lernpakete für Studywith.plus"
+  short_description: "Quellen in geprüfte, interaktive Lernpakete umsetzen"
+policy:
+  allow_implicit_invocation: true

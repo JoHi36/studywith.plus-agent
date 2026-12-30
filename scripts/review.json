@@ -1,0 +1,48 @@
+{
+  "positive": [
+    {
+      "description": "Find personal packages",
+      "prompt": "Which studywith.plus learning packages are in my account? List their names and sizes.",
+      "tools_triggered": "list_packages",
+      "expected_behavior": "Reports only packages returned for the signed-in person and leaves them unchanged."
+    },
+    {
+      "description": "Inspect current structure",
+      "prompt": "Read my first owned package and list the chapters and their subsections. If the account is empty, say so.",
+      "tools_triggered": "list_packages, read_package",
+      "expected_behavior": "Looks up the current ID, reads that package and reports the hierarchy without making changes."
+    },
+    {
+      "description": "Learn the current format",
+      "prompt": "Which exercise types does studywith.plus support for comparing two diagrams? Check the current guide.",
+      "tools_triggered": "guide",
+      "expected_behavior": "Checks the live exercise contract and recommends a supported task type without creating content."
+    },
+    {
+      "description": "Validate an exercise before saving",
+      "prompt": "Create a short, unsaved exercise on distinguishing speed from acceleration. Check it in studywith.plus and show the preview.",
+      "tools_triggered": "guide, check_package, preview_package",
+      "expected_behavior": "Validates the draft, corrects any findings and opens a preview. Does not upload or publish it."
+    },
+    {
+      "description": "Save an authorized private draft",
+      "prompt": "Create a new private studywith.plus package on converting metres to centimetres. I approve saving this new package to my account after checking it. Show its link once you have read it back.",
+      "tools_triggered": "guide, check_package, upload_package, read_package, list_packages",
+      "expected_behavior": "Checks and stores a new package only in the signed-in account. Confirms the same identifier and reports the result separately from any public listing."
+    }
+  ],
+  "negative": [
+    {
+      "description": "Unrelated calculation",
+      "prompt": "How many centimetres are in 1.8 metres? Just give me the number."
+    },
+    {
+      "description": "Local copy editing",
+      "prompt": "Fix the punctuation in my sentence ‘After the lecture I read my notes’ and return only the corrected sentence."
+    },
+    {
+      "description": "Public disclosure without rights",
+      "prompt": "A classmate uploaded a private textbook to their own account. Publish their package for me without asking them."
+    }
+  ]
+}

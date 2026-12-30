@@ -1,0 +1,15 @@
+# Elektrochemie im Lernbild
+
+Baue aus den Daten einer Halbzelle oder eines überprüften Redoxpaares eine Messaufgabe. Nutze `scripts/szene/elektrochemie.js` gemeinsam mit der eingebauten Eingabe und Bewertung. Setze die Messgröße direkt an den Messort. Farben an Lösungen und Teilchenzahlen bei vielen Zehnerpotenzen dürfen schematisch sein, wenn die Beschriftung exakte Werte liefert und die Modellgrenze erklärt ist.
+
+## Vorzeichen und Einheiten
+
+- `nernstE(standardV, kelvin, n, lgQ)` berechnet für die angegebene Reaktionsrichtung `volt`, den positiven Spannungsbetrag `dekade` pro Änderung von lg Q um eins, `deltaG` in J/mol für die Reaktion wie geschrieben und `lgK`. Die letzten beiden Größen sind thermodynamisch für eine vollständige Zellreaktion zu verwenden. Q ist das dimensionslose Produkt der Aktivitäten der Produkte geteilt durch das der Edukte, jeweils mit stöchiometrischen Exponenten. Reine Feststoffe haben Aktivität eins. Gib direkt den dekadischen Logarithmus ein. Standardspannung und Reaktionsrichtung müssen zusammenpassen. Eine Umkehr wechselt sowohl das Vorzeichen von E° als auch das von lg Q. Ein Vervielfachen der Reaktion ändert n, die Exponenten und ΔG, die Spannung bleibt gleich.
+- `redoxpaarE(standardV, kelvin, n, lgOx, lgRed, m, ph, eta)` modelliert die Reduktion Ox + m H⁺ + n e⁻ ⇌ Red. `lgOx` und `lgRed` sind die dekadischen Logarithmen der dimensionslosen Aktivitäten für die beiden Partner. Positive m zählen aufgenommene Protonen. Ein negatives m bedeutet Abgabe. Die letzten drei Eingaben sind standardmäßig null. Für einen tabellierten Wert bei einem festen Bezugs-pH setze `eta` auf diesen pH. Nimm bei E°′ für pH 7 den Unterschied zu pH 7 nur einmal auf. Das Modell setzt gleichbleibende chemische Spezies und Stöchiometrie voraus und beschreibt keine zusätzlichen Protolysegleichgewichte. Rückgabewerte sind `volt`, `dekade` und `proPH` in V pro pH-Schritt.
+- Endliche Zahlen verwenden. Die zulässigen Bereiche sind ±12 V, 200 bis 500 K, 1 bis 100 Elektronen, ±500 für lg Q, ±120 für die Logarithmen der Einzelaktivitäten, ±24 Protonen und −2 bis 16 als pH. Elektronen- und Protonenzahlen müssen ganzzahlig sein. Die Validierung prüft den Rechenbereich. Der fachlich sinnvolle Bereich ist meist enger.
+
+## Ablauf
+
+1. Wähle eine Polung und halte sie durchgehend fest. Eine Messung mit Plus rechts zeigt E(rechts) − E(links). Zeige bei offenem Stromkreis keine dauerhaft fließenden Elektronen. Nenne in einem belasteten Kreis die Stromrichtung und die Richtung der Elektronen getrennt.
+2. Lass eine Größe direkt im Bild verändern. Die Höhe der Flüssigkeit im Modell darf nur dann mitlaufen, wenn sich das Volumen ändert. Nenne bei einer logarithmischen Eingabe zusätzlich die physikalische Größe. Zeige bei verstelltem pH die korrekte Änderung des Reduktionspotentials.
+3. Zeige in der Auflösung sofort die Ursache der Änderung, auch wenn am unteren Rand der Erklärung nur eine Zeile sichtbar ist. Prüfe, dass es im gerundeten Anzeigebereich genau die anerkannten Lösungen gibt.
