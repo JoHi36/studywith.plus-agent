@@ -19,6 +19,8 @@ Die Skripte und vertiefenden Hinweise sind ein Werkzeugkasten. Wähle das kleins
 - Messungen und Diagramme nach Bedarf mit [Messfolge](messfolge.md), [Zeitfenster](zeitfenster.md), [Vektoren](vektorpaar.md) oder [Formelabgleich](formelabgleich.md) ausarbeiten. Rechenschritte, Einheiten und Rundungen sichtbar erklären.
 - Für Spezialfälle gibt es [Strahlengänge](strahlengang.md), [Strahlung](strahlung.md), [Orbitale](orbitale.md), [Strukturformeln](geruest.md), [Elektrochemie](elektrochemie.md), [Protolysen](protolyse.md) und [Spektren](spektren.md).
 
+Beim Ausblenden von Modellrändern die Maske nur auf eine eigene Zeichenebene anwenden. `destination-in` kann sonst auch Bezugslinien und zuvor gezeichnete Strukturen entfernen. Bei einem Vergleich beide Zustände am selben Bezugspunkt prüfen.
+
 ## Kurze Prüfung
 
 Der Dienst liefert den verbindlichen Vertrag. Der lokale Aufruf mit Node.js ist optional und kommt ohne zusätzliche Pakete aus.

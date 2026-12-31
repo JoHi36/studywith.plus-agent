@@ -16,16 +16,21 @@ def unique(items,label):
     ids=[x['id'] for x in items]
     require(all(ids) and len(ids)==len(set(ids)),label+'-IDs fehlen oder wiederholen sich')
     return ids
-def tree(sections):
+def tree(sections,depth=1):
+    require(depth<=2,'Nur Kapitel und eine Ebene von Unterkapiteln zulässig')
+    require(isinstance(sections,list) and sections,'Leere oder ungültige Kapitelliste')
     for c in sections:
+        require(isinstance(c,dict) and set(c)<={'id','title','fragments','sections'},'Ungültige Kapitelstruktur')
+        require(all(isinstance(c.get(k),str) and c[k].strip() for k in ('id','title')) and '::' not in c['title'],'Kapitel-ID oder Titel ungültig')
+        require(isinstance(c.get('fragments'),list) and all(isinstance(k,str) for k in c['fragments']),c['id']+' braucht eine Liste fragments, ggf. []')
         yield c
-        yield from tree(c.get('sections',[]))
+        if 'sections' in c:yield from tree(c['sections'],depth+1)
 def validate(p):
     require(p.get('format')=='plus' and p.get('version')==2,'Erwartet .plus v2')
     require(p.get('id') and p.get('title'),'Paketkennung oder Titel fehlt')
     tasks=p['fragments']
     ids=unique(tasks,'Aufgaben')
-    chapters=list(tree(p.get('sections',[])))
+    chapters=list(tree(p['sections'])) if 'sections' in p else []
     unique(chapters,'Kapitel')
     require(ids and (not chapters or Counter(ids)==Counter(k for c in chapters for k in c.get('fragments',[]))),'Kapitelzuordnung ist unvollständig oder doppelt')
     assets=p.get('assets',[])

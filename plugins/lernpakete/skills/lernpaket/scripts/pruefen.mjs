@@ -11,7 +11,16 @@ function ids(items,name){
  insist(out.every(x=>typeof x==='string'&&x.length>0)&&new Set(out).size===out.length,name+'-IDs prüfen')
  return out
 }
-function tree(nodes){return nodes.flatMap(n=>[n,...tree(n.sections||[])])}
+function tree(nodes,depth=1){
+ insist(depth<=2,'Nur Kapitel und eine Ebene von Unterkapiteln zulässig')
+ insist(Array.isArray(nodes)&&nodes.length,'Leere oder ungültige Kapitelliste')
+ return nodes.flatMap(n=>{
+  insist(n&&typeof n==='object'&&Object.keys(n).every(k=>['id','title','fragments','sections'].includes(k)),'Ungültige Kapitelstruktur')
+  insist([n.id,n.title].every(v=>typeof v==='string'&&v.trim())&&!n.title.includes('::'),'Kapitel-ID oder Titel ungültig')
+  insist(Array.isArray(n.fragments)&&n.fragments.every(v=>typeof v==='string'),n.id+' braucht eine Liste fragments, ggf. []')
+  return 'sections' in n?[n,...tree(n.sections,depth+1)]:[n]
+ })
+}
 function stable(o){
  if(Array.isArray(o))return o.map(stable)
  if(o&&typeof o==='object')return Object.fromEntries(Object.keys(o).sort().map(k=>[k,stable(o[k])]))
@@ -20,7 +29,7 @@ function stable(o){
 function equal(a,b){return JSON.stringify(stable(a))===JSON.stringify(stable(b))}
 function validate(p){
  insist(p.format==='plus'&&p.version===2&&p.id&&p.title,'Erwartet .plus v2 mit Titel und ID')
- const tasks=p.fragments, keys=ids(tasks,'Aufgaben'),chapters=tree(p.sections||[])
+ const tasks=p.fragments, keys=ids(tasks,'Aufgaben'),chapters='sections' in p?tree(p.sections):[]
  ids(chapters,'Kapitel')
  insist(tasks.length>0&&(!chapters.length||equal([...keys].sort(),chapters.flatMap(x=>x.fragments||[]).sort())),'Kapitelzuordnung prüfen')
  let assets=p.assets||[],images=new Set(ids(assets,'Medien')),apps=0
